@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script>
+    if (!localStorage.getItem('user')) {
+        window.location.href = 'auth.html';
+    }
+</script>
+     <link rel="stylesheet" href="style.css" />
+   
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AKS SHOPEASY</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+   
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="container nav">
+        <a class="brand" href="#">
+          <div class="logo">AKS</div>
+          <span>SHOPEASY</span>
+        </a>
+        <div class="nav-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="searchInput" placeholder="Search products, brands..." />
+        </div>
+        <div class="nav-cta">
+          <button class="icon-btn" id="themeToggle" title="Toggle theme">
+            <i class="fa-regular fa-moon"></i>
+          </button>
+          <button class="icon-btn" id="openCart">
+            <i class="fa-solid fa-bag-shopping"></i
+            ><span id="cartCount" style="margin-left: 8px">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <header class="hero">
+      <div class="container hero-wrap">
+        <div>
+          <div
+            class="badge"
+            style="
+              display: inline-block;
+              padding: 8px 12px;
+              border-radius: 12px;
+              background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--accent)
+              );
+              color: #041018;
+              font-weight: 700;
+              margin-bottom: 12px;
+            "
+          >
+            🔥 Festive Sale — Up to 60% OFF
+          </div>
+          <h1>Discover premium products with delightful shopping experience</h1>
+          <!-- <p class="muted">
+            Fast, secure, and beautiful — designed to increase conversions and
+            delight customers.
+          </p> -->
+          <div
+            style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap"
+          >
+            <a href="#products" class="btn btn-primary"
+              ><i class="fa-solid fa-bolt"></i> Shop Now</a
+            >
+            <!-- <a href="#trending" class="btn">See Trending</a> -->
+          </div>
+          <div class="pills" id="categoryPills"></div>
+        </div>
+        <div
+          style="
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+          "
+        >
+          <img
+            src="https://cdn.diys.com/wp-content/uploads/2022/11/family-photo-color-schemes.jpg"
+            style="width: 100%; height: 100%; object-fit: cover; display: block"
+            alt="hero"
+          />
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="section" id="trending">
+        <h2>Trending Now</h2>
+        <div class="grid" id="trendingGrid"></div>
+      </section>
+
+      <section class="section" id="products">
+        <div class="toolbar">
+          <h2 style="margin: 0">All Products</h2>
+          <div class="controls">
+            <label class="muted"
+              >Sort
+              <select id="sortSelect">
+                <option value="pop">Popularity</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Rating</option>
+                <option value="new">Newest</option>
+              </select>
+            </label>
+            <label class="muted"
+              >Max Price
+              <input
+                id="priceRange"
+                type="range"
+                min="0"
+                max="200000"
+                step="50"
+                value="200000"
+              />
+            </label>
+            <span id="priceLabel" class="muted">₹200000</span>
+          </div>
+        </div>
+        <div class="grid" id="productGrid"></div>
+      </section>
+    </main>
+
+    <aside class="drawer" id="cartDrawer" aria-hidden="true">
+      <header>
+        <strong>Your Cart</strong>
+        <button class="icon-btn" id="closeCart">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </header>
+      <div class="items" id="cartItems"></div>
+      <footer
+        style="padding: 14px; border-top: 1px solid rgba(255, 255, 255, 0.04)"
+      >
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+          "
+        >
+          <span class="muted">Subtotal</span><strong id="cartTotal">₹0</strong>
+        </div>
+        <button class="btn btn-primary" style="width: 100%">Checkout</button>
+      </footer>
+    </aside>
+
+    <div class="qv" id="quickView">
+      <div class="panel">
+        <div style="background: #0f131a">
+          <img
+            id="qvImg"
+            style="width: 100%; height: 100%; object-fit: cover"
+            alt=""
+          />
+        </div>
+        <div style="padding: 16px">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+            "
+          >
+            <h3 id="qvTitle" style="margin: 0"></h3>
+            <button class="icon-btn" onclick="closeQV()">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <div id="qvRating" class="rating" style="margin-top: 8px"></div>
+          <p id="qvDesc" class="muted" style="margin-top: 10px"></p>
+          <div style="margin-top: 12px" class="price">
+            <span id="qvNow" class="now" style="font-weight: 800"></span>
+            <span id="qvOld" class="old"></span>
+          </div>
+          <div style="display: flex; gap: 10px; margin-top: 12px">
+            <button class="btn btn-primary" id="qvAdd">Add to Cart</button
+            ><button class="btn" onclick="closeQV()">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <footer>
+      <div
+        class="container"
+        style="
+          display: grid;
+          grid-template-columns: 2fr 1fr 1fr 1fr;
+          gap: 24px;
+          align-items: start;
+        "
+      >
+        <div>
+          <div style="display: flex; align-items: center; gap: 10px">
+            <div class="logo">AKS</div>
+            <strong>SHOPEASY</strong>
+          </div>
+          <!-- <p class="muted" style="margin-top: 8px">
+            Premium shopping UI — responsive, fast and conversion focused.
+          </p> -->
+        </div>
+        <div>
+          <strong>Company</strong>
+          <ul
+            style="
+              list-style: none;
+              padding: 0;
+              margin: 10px 0 0;
+              display: grid;
+              gap: 6px;
+            "
+          >
+            <li><a class="muted" href="#">About</a></li>
+            <li><a class="muted" href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Support</strong>
+          <ul
+            style="
+              list-style: none;
+              padding: 0;
+              margin: 10px 0 0;
+              display: grid;
+              gap: 6px;
+            "
+          >
+            <li><a class="muted" href="#">Help</a></li>
+            <li><a class="muted" href="#">Shipping</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Get the App</strong>
+          <div style="display: flex; gap: 8px; margin-top: 8px">
+            <a class="btn" href="#"><i class="fa-brands fa-apple"></i> App</a
+            ><a class="btn" href="#"
+              ><i class="fa-brands fa-google-play"></i> Play</a
+            >
+          </div>
+        </div>
+      </div>
+      <div
+        class="container"
+        style="
+          display: flex;
+          /* justify-content: space-between; */
+          justify-content: center;
+          align-items: center;
+          margin-top: 20px;
+          color: white;
+        "
+      >
+        <small style="margin-top: 50px; margin-right: 10px"
+          >© <span id="year"></span> SHOPEASY - Made by Abhishek Thokal, Kunal Chaure, Shree Mhaske</small
+        >
+        <div style="display: flex; gap: 8px; margin-top: 50px">
+          <a class="icon-btn" href="#"><i class="fa-brands fa-instagram"></i></a
+          ><a class="icon-btn" href="#"
+            ><i class="fa-brands fa-x-twitter"></i></a
+          ><a class="icon-btn" href="#"
+            ><i class="fa-brands fa-linkedin"></i
+          ></a>
+        </div>
+        <nav>
+          <br><br><br>
+    <p class="muted">© 2026 SHOPEASY</p>
+        </nav>
+        <footer style="text-align: center; padding: 20px;">
+</footer>
+      </div>
+    </footer>
+    <script src="script.js"></script>
+    <script src="bridge.js"></script>
+  </body>
+</html>
